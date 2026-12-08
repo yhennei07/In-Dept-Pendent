@@ -184,7 +184,7 @@ undo.addEventListener("click", () => {
   }
 });
 $("#today").innerHTML = icon("calendar") +
-  '<span class="today-text">Current Check Date<time datetime="' + TODAY + '">' + readableDate(TODAY) + "</time></span>";
+  '<span class="today-text">Current Date<time datetime="' + TODAY + '">' + readableDate(TODAY) + "</time></span>";
 
 function setPasswordVisible(visible) {
   password.type = visible ? "text" : "password";
