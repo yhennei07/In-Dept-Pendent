@@ -184,7 +184,7 @@ undo.addEventListener("click", () => {
   }
 });
 $("#today").innerHTML = icon("calendar") +
-  '<span class="today-text">Current sDate<time datetime="' + TODAY + '">' + readableDate(TODAY) + "</time></span>";
+  '<span class="today-text">Current Check Date<time datetime="' + TODAY + '">' + readableDate(TODAY) + "</time></span>";
 
 function setPasswordVisible(visible) {
   password.type = visible ? "text" : "password";
@@ -549,7 +549,7 @@ function borrowerFile(record) {
         ${start ? '<button id="earlier-dues" data-step="-5" class="small-action">Earlier</button>' : ""}
         ${end < terms.count ? '<button id="later-dues" data-step="5" class="small-action">Later</button>' : ""}</div></section>
       <section class="file-section"><h3>Payment history</h3>${history.length ? table(["Date","Method",["Paid","numeric"],["Balance after","numeric"]], history,"Borrower payment history") : empty("No payments recorded.")}</section>
-      <footer class="file-actions">${action("Edit", "edit", record)}${action("Archive", "archive", record)}${deleteButton(record)}</footer>
+      <footer class="file-actions">${action("Edit", "edit", record)}${action("Archive", "archive", record)}</footer>
     </article>`;
 }
 
@@ -588,7 +588,7 @@ function showArchive() {
     cell(escapeHtml(record.name), "name identity-cell"), cell(escapeHtml(record.barangay), "identity-cell"), cell(escapeHtml(record.contact)), cell(money(record.principal), "numeric"),
     cell(money(record.balance), "numeric emphasis"), cell(readableDate(record.archived)),
     cell('<div class="archive-buttons">' + action("View History", "history", record) +
-      action("Restore", "restore", record, "button outline compact") + deleteButton(record) + "</div>"),
+      action("Restore", "restore", record, "button outline compact") + "</div>"),
   ]));
   content.innerHTML = '<div class="table-panel">' + (rows.length ? table(
     ["Name", "Barangay", "Contact Number", ["Amount Borrowed", "numeric"], ["Balance", "numeric"], "Date Archived", ["Actions", "row-action-cell"]],
@@ -1030,31 +1030,6 @@ function archiveDialog(record) {
   });
 }
 
-function deleteButton(record) {
-  return record.history.length === 0 ? action("Delete", "delete", record, "small-action delete-action") : "";
-}
-
-function deleteDialog(record) {
-  const ledgerRevision = ledger.revision;
-  const totals = ledgerTotals();
-  const impact = [
-    ["Total Lent", totals.lent, totals.lent - record.principal],
-    ["Total Balance", totals.balance, totals.balance - record.balance],
-  ].map(([label, before, after]) =>
-    '<div class="delete-total"><h4>' + label + '</h4><dl><div><dt>Before</dt><dd>' + money(before) +
-    '</dd></div><div><dt>After</dt><dd>' + money(after) + "</dd></div></dl></div>"
-  ).join("");
-  const form = openDialog("Delete Borrower", '<p class="emphasis record-name">' + escapeHtml(record.name) +
-    '</p><p class="record-warning">This permanently deletes the borrower from the ledger. Review the totals below before you continue.</p>' +
-    '<section class="delete-impact" aria-labelledby="delete-impact-title"><h3 id="delete-impact-title">Dashboard totals</h3>' +
-    '<div class="delete-totals">' + impact + "</div></section>", cancelButton +
-    '<button class="button destructive" type="submit">Delete</button>', { form: true });
-  form.addEventListener("submit", event => {
-    event.preventDefault();
-    persist({ type: "delete", id: record.id, revision: record.revision, ledgerRevision }, "Borrower deleted. Dashboard totals updated.", form);
-  });
-}
-
 const commands = {
   add: () => borrowerEditor(),
   edit: borrowerEditor,
@@ -1062,7 +1037,6 @@ const commands = {
   history: historyDialog,
   archive: archiveDialog,
   restore: record => persist({ type: "restore", id: record.id, revision: record.revision }, "Borrower restored."),
-  delete: deleteDialog,
 };
 
 content.addEventListener("click", event => {

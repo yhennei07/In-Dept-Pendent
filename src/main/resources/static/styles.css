@@ -244,7 +244,6 @@ td.muted-cell { color: var(--muted); }
 .borrower-table tbody .row-actions { display: flex; align-items: center; justify-content: flex-end; gap: .3rem; }
 .small-action { min-height: 2rem; padding: .23rem .46rem; border: 1px solid transparent; border-radius: .35rem; background: transparent; color: var(--accent); font-size: .875rem; font-weight: 650; white-space: nowrap; }
 .small-action:hover { background: var(--field); }
-.delete-action { color: var(--rose); }
 .small-action:disabled { color: var(--muted); opacity: .68; }
 .small-action:disabled:hover { background: transparent; }
 .archive-buttons { display: flex; justify-content: flex-end; gap: .35rem; }
@@ -269,13 +268,6 @@ body:has(.dialog[open]) { overflow: hidden; }
 .record-name { overflow-wrap: anywhere; }
 .payment-help { min-height: 1.45em; }
 .record-warning { background: var(--rose-surface); color: var(--rose); border-left: 3px solid var(--rose); padding: .65rem .78rem; border-radius: .2rem; }
-.delete-impact { padding: .85rem; background: var(--field); border: 1px solid var(--line); border-radius: .45rem; }
-.delete-impact h3 { margin-bottom: .7rem; font-size: 1rem; }
-.delete-totals { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: .7rem; }
-.delete-total h4 { margin: 0 0 .3rem; font-size: .875rem; }
-.delete-total dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem; font-variant-numeric: tabular-nums; }
-.delete-total dt { font-size: .8125rem; color: var(--muted); }
-.delete-total dd { font-size: .9375rem; font-weight: 650; overflow-wrap: anywhere; }
 .history-overview { display: flex; align-items: center; gap: .5rem 1rem; flex-wrap: wrap; }
 .history-overview strong { font-variant-numeric: tabular-nums; }
 .notice { position: fixed; z-index: 4; bottom: 1rem; right: 1rem; max-width: min(calc(100% - 2rem), 25rem); border: 1px solid var(--field-line); border-radius: .45rem; color: var(--ink); background: var(--raised); box-shadow: 0 5px 22px var(--float-shadow); padding: .7rem .9rem; }

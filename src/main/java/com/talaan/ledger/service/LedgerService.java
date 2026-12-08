@@ -178,7 +178,7 @@ public class LedgerService {
             case "add" -> doAdd(action);
             case "edit" -> doEdit(action);
             case "payment" -> doPayment(action);
-            case "archive", "delete" -> doArchive(action);
+            case "archive" -> doArchive(action);
             case "restore" -> doRestore(action);
             case "undo" -> doUndo();
             default -> throw new IllegalArgumentException("Unknown action type: " + type);
@@ -407,19 +407,14 @@ public class LedgerService {
     }
 
 
-    // ---- archive / delete / restore ---------------------------------------
+    // ---- archive / restore ---------------------------------------
 
     private void doArchive(Map<String, Object> action) {
         Long loanId = parseLoanId(requiredString(action, "id"));
         Loan loan = loanDAO.findById(loanId)
                 .orElseThrow(() -> new IllegalArgumentException("No such loan: " + action.get("id")));
 
-        // Per the current spec, both "archive" and "delete" archive the
-        // borrower row as well as the loan row. CAVEAT: if this borrower
-        // has other, still-active loans, this will archive them out of
-        // view too, since is_archived lives on `borrowers` and there is
-        // no per-loan visibility of the borrower otherwise. If that's not
-        // desired, say so and this can be changed to archive the loan only.
+        // Mark both the borrower and Loan records as archived wihtout deleting data.
         borrowerDAO.archive(loan.getBorrowerId());
         loanDAO.archive(loanId);
 

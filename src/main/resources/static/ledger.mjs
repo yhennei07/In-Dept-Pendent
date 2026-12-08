@@ -262,13 +262,6 @@ export function applyLedgerAction(ledger, action) {
       if (!loan.archived) throw new LedgerError("This borrower is already active.");
       loan.archived = null;
       break;
-    case "delete":
-      if (loan.payments.length) throw new LedgerError("Borrowers with recorded payments can be archived.");
-      if (action.ledgerRevision !== ledger.revision) {
-        throw new LedgerError("The Dashboard totals changed. Close and reopen this confirmation to review the new totals.");
-      }
-      ledger.loans.splice(loanIndex, 1);
-      break;
     case "undo":
       if (target.type === "payment") loan.payments.pop();
       else loan.archived = null;
@@ -277,7 +270,7 @@ export function applyLedgerAction(ledger, action) {
       throw new LedgerError("This action is unavailable.");
   }
 
-  if (action.type !== "delete") loan.revision = revision;
+  loan.revision = revision;
   ledger.revision = revision;
   ledger.lastAction = action.type === "payment" || action.type === "archive"
     ? { type: action.type, id: loan.id }
