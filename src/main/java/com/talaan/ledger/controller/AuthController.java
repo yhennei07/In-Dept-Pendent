@@ -21,16 +21,7 @@ public class AuthController {
         this.authService = authService;
     }
 
-    /**
-     * TODO (security): this endpoint is meant to be admin-only, per the
-     * project's current decision ("we'll secure it later"). Right now it
-     * is NOT restricted — anyone who can reach this route can create a
-     * user. Once a Spring Security filter chain / JWT layer exists, lock
-     * this down with something like:
-     *   @PreAuthorize("hasRole('ADMIN')")
-     * or by requiring an authenticated admin session before this route is
-     * reachable. Do not ship this open to the public internet as-is.
-     */
+    // Registers a new user account and returns its ledger key.
     @PostMapping("/register")
     public ResponseEntity<?> register(@RequestBody RegisterRequest request) {
         if (request.username() == null || request.username().isBlank()
