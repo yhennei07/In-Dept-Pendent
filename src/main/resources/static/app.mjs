@@ -242,7 +242,7 @@ function setAuthBusy(form, busy, label) {
   $("[data-auth-mode]", form).disabled = busy;
 }
 
-function openWorkspace(key, snapshot, username, showTourPrompt = false) {
+function openWorkspace(key, snapshot, username, showTourPrompt = true) {
   activeAccount = { key, username: username.toLowerCase() };
   sort = defaultSort;
   setLedger(snapshot);
@@ -952,7 +952,7 @@ signup.addEventListener("submit", async event => {
   try {
     const key = await register(username, secret);
     if (key) {
-      openWorkspace(key, initialLedger(false), username);
+      openWorkspace(key, initialLedger(false), username, true);
       notify("Account created.");
     } else {
       setFieldError(signup, "username", "This username is already taken.");
