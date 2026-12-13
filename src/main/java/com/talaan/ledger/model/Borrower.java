@@ -4,11 +4,12 @@ import java.time.LocalDateTime;
 
 /**
  * Maps 1:1 to the existing `borrowers` table:
- *   borrowers (borrower_id, full_name, contact_number, address, created_at, barangay, is_archived)
+ *   borrowers (borrower_id, user_id, full_name, contact_number, address, created_at, barangay, is_archived)
  */
 public class Borrower {
 
     private Long borrowerId;
+    private Long userId;
     private String fullName;
     private String contactNumber;
     private String address;
@@ -19,9 +20,10 @@ public class Borrower {
     public Borrower() {
     }
 
-    public Borrower(Long borrowerId, String fullName, String contactNumber, String address,
+    public Borrower(Long borrowerId, Long userId, String fullName, String contactNumber, String address,
                      LocalDateTime createdAt, String barangay, boolean archived) {
         this.borrowerId = borrowerId;
+        this.userId = userId;
         this.fullName = fullName;
         this.contactNumber = contactNumber;
         this.address = address;
@@ -36,6 +38,14 @@ public class Borrower {
 
     public void setBorrowerId(Long borrowerId) {
         this.borrowerId = borrowerId;
+    }
+
+    public Long getUserId() {
+        return userId;
+    }
+
+    public void setUserId(Long userId) {
+        this.userId = userId;
     }
 
     public String getFullName() {

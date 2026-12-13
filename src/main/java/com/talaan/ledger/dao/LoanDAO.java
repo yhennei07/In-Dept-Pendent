@@ -25,6 +25,7 @@ public class LoanDAO {
     private static final RowMapper<Loan> ROW_MAPPER = (rs, rowNum) -> {
         Loan loan = new Loan();
         loan.setLoanId(rs.getLong("loan_id"));
+        loan.setUserId(rs.getLong("user_id"));
         loan.setBorrowerId(rs.getLong("borrower_id"));
         loan.setPrincipal(rs.getBigDecimal("principal"));
         loan.setInterestRate(rs.getBigDecimal("interest_rate"));
@@ -45,14 +46,21 @@ public class LoanDAO {
     }
 
     public List<Loan> findAll() {
-        String sql = "SELECT loan_id, borrower_id, principal, interest_rate, total_amount, loan_date, "
+        String sql = "SELECT loan_id, user_id, borrower_id, principal, interest_rate, total_amount, loan_date, "
                 + "due_date, payment_frequency, status, is_archived, num_payments, archived_at "
                 + "FROM loans ORDER BY loan_id";
         return jdbcTemplate.query(sql, ROW_MAPPER);
     }
 
+    public List<Loan> findByUserId(Long userId) {
+        String sql = "SELECT loan_id, user_id, borrower_id, principal, interest_rate, total_amount, loan_date, "
+                + "due_date, payment_frequency, status, is_archived, num_payments, archived_at "
+                + "FROM loans WHERE user_id = ? ORDER BY loan_id";
+        return jdbcTemplate.query(sql, ROW_MAPPER, userId);
+    }
+
     public Optional<Loan> findById(Long loanId) {
-        String sql = "SELECT loan_id, borrower_id, principal, interest_rate, total_amount, loan_date, "
+        String sql = "SELECT loan_id, user_id, borrower_id, principal, interest_rate, total_amount, loan_date, "
                 + "due_date, payment_frequency, status, is_archived, num_payments, archived_at "
                 + "FROM loans WHERE loan_id = ?";
         try {
@@ -71,25 +79,26 @@ public class LoanDAO {
         return jdbcTemplate.queryForObject(sql, Long.class);
     }
 
-    public Long insert(Long borrowerId, BigDecimal principal, BigDecimal interestRate, BigDecimal totalAmount,
-                        LocalDate loanDate, LocalDate dueDate, String paymentFrequency, String status,
-                        int numPayments) {
-        String sql = "INSERT INTO loans (borrower_id, principal, interest_rate, total_amount, loan_date, "
+    public Long insert(Long userId, Long borrowerId, BigDecimal principal, BigDecimal interestRate,
+                        BigDecimal totalAmount, LocalDate loanDate, LocalDate dueDate,
+                        String paymentFrequency, String status, int numPayments) {
+        String sql = "INSERT INTO loans (user_id, borrower_id, principal, interest_rate, total_amount, loan_date, "
                 + "due_date, payment_frequency, status, is_archived, num_payments, archived_at) "
-                + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, 0, ?, NULL)";
+                + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 0, ?, NULL)";
         KeyHolder keyHolder = new GeneratedKeyHolder();
 
         jdbcTemplate.update(connection -> {
             PreparedStatement ps = connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
-            ps.setLong(1, borrowerId);
-            ps.setBigDecimal(2, principal);
-            ps.setBigDecimal(3, interestRate);
-            ps.setBigDecimal(4, totalAmount);
-            ps.setDate(5, Date.valueOf(loanDate));
-            ps.setDate(6, Date.valueOf(dueDate));
-            ps.setString(7, paymentFrequency);
-            ps.setString(8, status);
-            ps.setInt(9, numPayments);
+            ps.setLong(1, userId);
+            ps.setLong(2, borrowerId);
+            ps.setBigDecimal(3, principal);
+            ps.setBigDecimal(4, interestRate);
+            ps.setBigDecimal(5, totalAmount);
+            ps.setDate(6, Date.valueOf(loanDate));
+            ps.setDate(7, Date.valueOf(dueDate));
+            ps.setString(8, paymentFrequency);
+            ps.setString(9, status);
+            ps.setInt(10, numPayments);
             return ps;
         }, keyHolder);
 

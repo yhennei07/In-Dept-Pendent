@@ -36,7 +36,7 @@ public class AuthService {
      * NOTE: per current project decision, this is called from an
      * admin-only endpoint — this method itself does not enforce that;
      * the controller/security layer is responsible for restricting who
-     * can call it. See AuthController for the TODO on locking this down.
+     * can call it.
      *
      * @throws IllegalArgumentException if the username is already taken
      */

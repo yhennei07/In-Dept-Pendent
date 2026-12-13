@@ -19,6 +19,7 @@ public class BorrowerDAO {
 
     private static final RowMapper<Borrower> ROW_MAPPER = (rs, rowNum) -> new Borrower(
             rs.getLong("borrower_id"),
+            rs.getLong("user_id"),
             rs.getString("full_name"),
             rs.getString("contact_number"),
             rs.getString("address"),
@@ -32,7 +33,7 @@ public class BorrowerDAO {
     }
 
     public Optional<Borrower> findById(Long borrowerId) {
-        String sql = "SELECT borrower_id, full_name, contact_number, address, created_at, barangay, is_archived "
+        String sql = "SELECT borrower_id, user_id, full_name, contact_number, address, created_at, barangay, is_archived "
                 + "FROM borrowers WHERE borrower_id = ?";
         try {
             return Optional.ofNullable(jdbcTemplate.queryForObject(sql, ROW_MAPPER, borrowerId));
@@ -41,17 +42,18 @@ public class BorrowerDAO {
         }
     }
 
-    public Long insert(String fullName, String contactNumber, String address, String barangay) {
-        String sql = "INSERT INTO borrowers (full_name, contact_number, address, created_at, barangay, is_archived) "
-                + "VALUES (?, ?, ?, NOW(), ?, 0)";
+    public Long insert(Long userId, String fullName, String contactNumber, String address, String barangay) {
+        String sql = "INSERT INTO borrowers (user_id, full_name, contact_number, address, created_at, barangay, is_archived) "
+                + "VALUES (?, ?, ?, ?, NOW(), ?, 0)";
         KeyHolder keyHolder = new GeneratedKeyHolder();
 
         jdbcTemplate.update(connection -> {
             PreparedStatement ps = connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
-            ps.setString(1, fullName);
-            ps.setString(2, contactNumber);
-            ps.setString(3, address);
-            ps.setString(4, barangay);
+            ps.setLong(1, userId);
+            ps.setString(2, fullName);
+            ps.setString(3, contactNumber);
+            ps.setString(4, address);
+            ps.setString(5, barangay);
             return ps;
         }, keyHolder);
 

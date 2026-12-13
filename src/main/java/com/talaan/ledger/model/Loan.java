@@ -6,12 +6,13 @@ import java.time.LocalDateTime;
 
 /**
  * Maps 1:1 to the existing `loans` table:
- *   loans (loan_id, borrower_id, principal, interest_rate, total_amount, loan_date,
+ *   loans (loan_id, user_id, borrower_id, principal, interest_rate, total_amount, loan_date,
  *          due_date, payment_frequency, status, is_archived, num_payments, archived_at)
  */
 public class Loan {
 
     private Long loanId;
+    private Long userId;
     private Long borrowerId;
     private BigDecimal principal;
     private BigDecimal interestRate;
@@ -33,6 +34,14 @@ public class Loan {
 
     public void setLoanId(Long loanId) {
         this.loanId = loanId;
+    }
+
+    public Long getUserId() {
+        return userId;
+    }
+
+    public void setUserId(Long userId) {
+        this.userId = userId;
     }
 
     public Long getBorrowerId() {
