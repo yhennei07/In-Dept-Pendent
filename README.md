@@ -24,6 +24,12 @@
 - **Archive-Only Financial Audit Rule (No-Delete Policy):** Records are never permanently deleted from the database. Moving a record to the Archive Folder sets `is_archived = 1` and timestamps `archived_at`, allowing full restoration and preserving a complete financial audit trail.
 - **Dashboard, Calendar, & Analytics Views:** Provides real-time totals (total lent, total collected, collectible due, overdue accounts), a monthly due-date calendar, and collection analytics.
 - **Per-Account Isolation:** Each lender sees only records linked to their own login key.
+- **Guided Tutorial:**
+    - **Welcome Prompt & Per-Account Preference:** Opens a welcome dialog on sign-in with an optional `Don't show again` toggle stored per account in `localStorage`, and remains accessible anytime from the Help menu.
+    - **18-Step Spotlight Walkthrough:** Automatically navigates across Dashboard, Borrowers, Payments, Calendar, Analytics, Archive, and Settings while highlighting each target control and positioning the guide card beside it.
+    - **Read-Only Empty-State Previews:** Displays non-persistent sample views for adding borrowers, viewing borrower details, recording payments, picking calendar dues, inspecting archived rows, and reviewing borrower history using `TODAY` without writing to MySQL.
+    - **Keyboard & Exit Navigation:** Supports `ArrowRight` and `Enter` to advance, `ArrowLeft` to step back, and returns to the Dashboard on both `Skip tutorial` and `Finish`.
+
 
 ## Database Architecture (`talaan_db`)
 The MySQL relational schema consists of 6 normalized tables:
