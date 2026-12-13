@@ -14,7 +14,8 @@
     } catch {}
   </script>
   <link rel="stylesheet" href="./fonts/fonts.css">
-  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./styles.css?v=2">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&display=swap">
   <script type="module" src="./app.mjs"></script>
 </head>
 <body>
@@ -25,24 +26,24 @@
           <div class="entry-brand" data-brand></div>
           <button type="button" class="button outline compact theme-toggle" data-theme-toggle>Light mode</button>
         </div>
-        <h1 id="sign-in-heading" tabindex="-1">Sign in to In-Debt-Pendent</h1>
+        <h1 id="sign-in-heading" tabindex="-1">Welcome Back</h1>
         <form id="sign-in-form" novalidate>
           <div class="field">
-            <label for="username">Username</label>
-            <input id="username" name="username" placeholder="Enter username" aria-describedby="username-error" required autocomplete="off" autocapitalize="none" spellcheck="false">
+            <label for="username">Enter Username</label>
+            <input id="username" name="username" placeholder="Username" aria-describedby="username-error" required autocomplete="off" autocapitalize="none" spellcheck="false">
             <p class="field-error" id="username-error"></p>
           </div>
           <div class="field">
-            <label for="password">Password</label>
+            <label for="password">Enter Password</label>
             <div class="password-input">
-              <input id="password" name="password" type="password" placeholder="Enter password" aria-describedby="password-error login-error" required autocomplete="off">
+              <input id="password" name="password" type="password" placeholder="********" aria-describedby="password-error login-error" required autocomplete="off">
               <button class="icon-button password-toggle" id="password-toggle" type="button" aria-label="Show password" aria-pressed="false"></button>
             </div>
             <p class="field-error" id="password-error"></p>
           </div>
           <p class="field-error login-error" id="login-error" role="alert"></p>
-          <button class="button primary sign-in-button" type="submit">Sign in</button>
-          <p class="auth-switch">New to In-Debt-Pendent? <button class="text-action" type="button" data-auth-mode="sign-up">Sign up</button></p>
+          <button class="button primary sign-in-button" type="submit">Log in</button>
+          <p class="auth-switch">New here? Create an account?<button class="text-action" type="button" data-auth-mode="sign-up">Sign up</button></p>
         </form>
         <form id="sign-up-form" hidden novalidate>
           <p class="sign-up-note">Create an account to access the In-Debt-Pendent Loan Ledger.</p>
@@ -98,6 +99,14 @@
           <div class="topbar-date" id="today"></div>
           <button type="button" class="button outline undo" id="undo" aria-disabled="true" aria-describedby="undo-help">Undo</button>
           <span class="sr-only" id="undo-help">Undo reverses the latest saved action when it was a payment or archive.</span>
+          <details class="help-menu">
+            <summary class="help-trigger">Help</summary>
+            <div class="help-dropdown">
+              <button type="button" class="help-item" data-action="guided-tutorial">
+                Guided tutorial
+              </button>
+            </div>
+          </details>
         </div>
       </header>
       <main id="workspace-content" class="workspace-content" tabindex="-1"></main>

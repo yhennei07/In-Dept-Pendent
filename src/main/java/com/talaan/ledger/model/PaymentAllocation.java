@@ -15,8 +15,7 @@ public class PaymentAllocation {
     private BigDecimal amountAllocated;
     private LocalDateTime createdAt;
 
-    public PaymentAllocation() {
-    }
+    public PaymentAllocation() { }
 
     public PaymentAllocation(Long allocationId, Long paymentId, Long installmentId,
                               BigDecimal amountAllocated, LocalDateTime createdAt) {
@@ -27,43 +26,14 @@ public class PaymentAllocation {
         this.createdAt = createdAt;
     }
 
-    public Long getAllocationId() {
-        return allocationId;
-    }
-
-    public void setAllocationId(Long allocationId) {
-        this.allocationId = allocationId;
-    }
-
-    public Long getPaymentId() {
-        return paymentId;
-    }
-
-    public void setPaymentId(Long paymentId) {
-        this.paymentId = paymentId;
-    }
-
-    public Long getInstallmentId() {
-        return installmentId;
-    }
-
-    public void setInstallmentId(Long installmentId) {
-        this.installmentId = installmentId;
-    }
-
-    public BigDecimal getAmountAllocated() {
-        return amountAllocated;
-    }
-
-    public void setAmountAllocated(BigDecimal amountAllocated) {
-        this.amountAllocated = amountAllocated;
-    }
-
-    public LocalDateTime getCreatedAt() {
-        return createdAt;
-    }
-
-    public void setCreatedAt(LocalDateTime createdAt) {
-        this.createdAt = createdAt;
-    }
+    public Long getAllocationId() { return allocationId; }
+    public void setAllocationId(Long allocationId) { this.allocationId = allocationId; }
+    public Long getPaymentId() { return paymentId; }
+    public void setPaymentId(Long paymentId) { this.paymentId = paymentId; }
+    public Long getInstallmentId() { return installmentId; }
+    public void setInstallmentId(Long installmentId) { this.installmentId = installmentId; }
+    public BigDecimal getAmountAllocated() { return amountAllocated; }
+    public void setAmountAllocated(BigDecimal amountAllocated) { this.amountAllocated = amountAllocated; }
+    public LocalDateTime getCreatedAt() { return createdAt; }
+    public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }
 }

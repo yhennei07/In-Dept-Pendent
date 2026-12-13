@@ -22,8 +22,7 @@ public class Installment {
     private BigDecimal amountPaid;
     private String status;
 
-    public Installment() {
-    }
+    public Installment() { }
 
     public Installment(Long installmentId, Long loanId, LocalDate dueDate,
                         BigDecimal amountDue, BigDecimal amountPaid, String status) {
@@ -35,51 +34,16 @@ public class Installment {
         this.status = status;
     }
 
-    public Long getInstallmentId() {
-        return installmentId;
-    }
-
-    public void setInstallmentId(Long installmentId) {
-        this.installmentId = installmentId;
-    }
-
-    public Long getLoanId() {
-        return loanId;
-    }
-
-    public void setLoanId(Long loanId) {
-        this.loanId = loanId;
-    }
-
-    public LocalDate getDueDate() {
-        return dueDate;
-    }
-
-    public void setDueDate(LocalDate dueDate) {
-        this.dueDate = dueDate;
-    }
-
-    public BigDecimal getAmountDue() {
-        return amountDue;
-    }
-
-    public void setAmountDue(BigDecimal amountDue) {
-        this.amountDue = amountDue;
-    }
-
-    public BigDecimal getAmountPaid() {
-        return amountPaid;
-    }
-
-    public void setAmountPaid(BigDecimal amountPaid) {
-        this.amountPaid = amountPaid;
-    }
-
-    public String getStatus() {
-        return status;
-    }
-
-    public void setStatus(String status) {
-        this.status = status;
-    }
+    public Long getInstallmentId() { return installmentId; }
+    public void setInstallmentId(Long installmentId) { this.installmentId = installmentId; }
+    public Long getLoanId() { return loanId; }
+    public void setLoanId(Long loanId) { this.loanId = loanId; }
+    public LocalDate getDueDate() { return dueDate; }
+    public void setDueDate(LocalDate dueDate) { this.dueDate = dueDate; }
+    public BigDecimal getAmountDue() { return amountDue; }
+    public void setAmountDue(BigDecimal amountDue) { this.amountDue = amountDue; }
+    public BigDecimal getAmountPaid() { return amountPaid; }
+    public void setAmountPaid(BigDecimal amountPaid) { this.amountPaid = amountPaid; }
+    public String getStatus() { return status; }
+    public void setStatus(String status) { this.status = status; }
 }
