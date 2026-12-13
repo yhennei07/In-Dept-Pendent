@@ -23,6 +23,7 @@
 - **Post-Maturity Daily Overdue Interest (1% per day):** Loans with a remaining unpaid balance past their final maturity date automatically accrue 1% daily overdue interest on the remaining balance (calculated dynamically in Philippine Standard Time, `Asia/Manila`).
 - **Archive-Only Financial Audit Rule (No-Delete Policy):** Records are never permanently deleted from the database. Moving a record to the Archive Folder sets `is_archived = 1` and timestamps `archived_at`, allowing full restoration and preserving a complete financial audit trail.
 - **Dashboard, Calendar, & Analytics Views:** Provides real-time totals (total lent, total collected, collectible due, overdue accounts), a monthly due-date calendar, and collection analytics.
+- **Per-Account Isolation:** Each lender sees only records linked to their own login key.
 
 ## Database Architecture (`talaan_db`)
 The MySQL relational schema consists of 6 normalized tables:
@@ -58,6 +59,11 @@ The Java Spring Boot backend follows a strict 4-layer architecture:
 2. Open **phpMyAdmin** (`http://localhost/phpmyadmin`) and create a new database named **`talaan_db`**.
 3. Select **`talaan_db`** on the left sidebar, click the **Import** tab at the top, choose **`talaan_db.sql`** from this repository, and click **Import** (or **Go**).
 4. Ensure MySQL is running on port `3306` with the default username `root` and a blank password (matching `src/main/resources/application.properties`).
+- **Shell import:** Run from your repo root (append `-p` after `root` if needed):
+  ```bat
+  mysql -u root -e "CREATE DATABASE IF NOT EXISTS talaan_db;"
+  mysql -u root talaan_db < talaan_db.sql
+  ```
 
 ### 2. Clone & Run the Application
 1. **Clone the repository:**
