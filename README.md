@@ -64,6 +64,11 @@ The Java Spring Boot backend follows a strict 4-layer architecture:
   mysql -u root -e "CREATE DATABASE IF NOT EXISTS talaan_db;"
   mysql -u root talaan_db < talaan_db.sql
   ```
+- **Sync with the latest shared database (teammates):**
+  1. Pull the latest `talaan_db.sql` (includes both tables and saved records): `git pull origin main`
+  2. In **XAMPP Shell** (with MySQL running), import it over your local `talaan_db` (add `-p` after `root` if your server requires a password): `mysql -u root talaan_db < talaan_db.sql`
+  3. This replaces your local `talaan_db` tables and rows so they match the shared repository database.
+
 
 ### 2. Clone & Run the Application
 1. **Clone the repository:**
