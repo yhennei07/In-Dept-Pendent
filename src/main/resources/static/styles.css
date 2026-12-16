@@ -550,15 +550,15 @@ body:has(.dialog[open]) { overflow: hidden; }
 .help-item { width: 100%; text-align: left; background: transparent; border: 0; border-radius: 6px; padding: 0.5rem 0.7rem; font-size: 0.88rem; font-weight: 600; color: var(--ink); cursor: pointer; }
 .help-item:hover { background: var(--surface); }
 .tour-backdrop { position: fixed; inset: 0; background: rgba(10, 7, 18, 0.78); z-index: 1000; }
-.tour-spotlight { position: fixed; border-radius: 8px; border: 2px solid var(--accent); box-shadow: 0 0 0 9999px rgba(10, 7, 18, 0.78); pointer-events: none; z-index: 1002; }
+.tour-spotlight { position: fixed; border-radius: 8px; border: 2px solid var(--accent); box-shadow: 0 0 0 9999px rgba(10, 7, 18, 0.78); pointer-events: none; z-index: 1002; transition: top 0.45s cubic-bezier(0.16, 1, 0.3, 1), left 0.45s cubic-bezier(0.16, 1, 0.3, 1), width 0.45s cubic-bezier(0.16, 1, 0.3, 1), height 0.45s cubic-bezier(0.16, 1, 0.3, 1); }
 .tour-backdrop:has(+ .tour-spotlight:not([hidden])) { background: transparent; }
-.tour-card { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(92vw, 380px); min-height: 460px; display: flex; flex-direction: column; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55); z-index: 1003; }
+.tour-card { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(92vw, 380px); min-height: 460px; display: flex; flex-direction: column; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55); z-index: 1003; transition: top 0.45s cubic-bezier(0.16, 1, 0.3, 1), left 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.45s cubic-bezier(0.16, 1, 0.3, 1); }
 .tour-card:has(.tour-progress) { min-height: auto; }
 .tour-header { background: #352052; color: #f6eeff; padding: 1.35rem 0.7rem; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0.25rem; }
 .tour-header strong { font-family: "Unbounded", "Arial Black", sans-serif; font-size: 1.38rem; font-weight: 900; line-height: 1.16; letter-spacing: -0.015em; text-transform: uppercase; white-space: nowrap; }
 .tour-header span { font-size: 0.84rem; opacity: 0.88; }
 .tour-progress { margin-top: 0.6rem; width: 100%; height: 5px; background: rgba(255, 247, 255, 0.24); border-radius: 999px; overflow: hidden; }
-.tour-progress-fill { height: 100%; background: #fff7ff; transition: width 0.2s ease; }
+.tour-progress-fill { height: 100%; background: #fff7ff; transition: width 0.45s cubic-bezier(0.16, 1, 0.3, 1); }
 .tour-body { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 0.75rem; padding: 1.35rem 1.25rem; }
 .tour-body h3 { margin: 0; font-size: 1.12rem; font-weight: 700; color: var(--ink); letter-spacing: -0.01em; }
 .tour-body p { margin: 0; font-size: 0.88rem; line-height: 1.48; color: var(--muted); text-align: left; }
@@ -618,3 +618,324 @@ body:has(.dialog[open]) { overflow: hidden; }
 .tour-preview-trow { display: grid; grid-template-columns: 1.15fr 1fr 1.15fr 1fr; align-items: center; gap: 0.65rem; padding: 0.6rem 0.75rem; font-size: 0.78rem; color: var(--ink); }
 .tour-preview-trow.is-head { background: var(--raised); color: var(--muted); border-bottom: 1px solid var(--line); }
 .tour-preview-trow .is-num { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* Hide Microsoft Edge / IE built-in password reveal eye */
+input[type="password"]::-ms-reveal,
+input[type="password"]::-ms-clear {
+  display: none;
+}
+
+/* === Smooth Login Micro-Interactions (Preserves Original Colors & Layout) === */
+@keyframes authCardFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes authErrorShake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-5px); }
+  40%, 80% { transform: translateX(5px); }
+}
+
+
+
+/* Smooth focus ring & hover transitions on inputs and buttons */
+#auth-view input,
+.auth-card input,
+input {
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#auth-view input:focus,
+.auth-card input:focus,
+input:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.25);
+}
+
+#auth-view button,
+.auth-card button,
+button {
+  transition: transform 0.14s ease, filter 0.18s ease, box-shadow 0.18s ease;
+}
+
+button:hover:not(:disabled):not(.password-toggle) {
+  transform: translateY(-1px);
+  filter: brightness(1.04);
+}
+
+button:active:not(:disabled):not(.password-toggle) {
+  transform: scale(0.985);
+}
+
+/* Gentle horizontal shake when login fails */
+.shake-error {
+  animation: authErrorShake 0.32s ease-in-out;
+}
+
+/* === Dashboard & Workspace Smooth Animations === */
+@keyframes viewFadeIn {
+  from {
+    opacity: 0;
+    
+  }
+  to {
+    opacity: 1;
+    
+  }
+}
+
+/* Smooth fade-in when switching views inside the app */
+main > section,
+main > div,
+.view-panel {
+  animation: viewFadeIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Smooth sidebar navigation hover nudge */
+aside a,
+aside button,
+nav a,
+nav button {
+  transition: transform 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+}
+
+aside a:hover,
+aside button:hover,
+nav a:hover,
+nav button:hover {
+  transform: translateX(3px);
+}
+
+/* Smooth borrower row hover highlight */
+table tbody tr {
+  transition: background-color 0.16s ease;
+}
+
+table tbody tr:hover {
+  background-color: rgba(167, 139, 250, 0.08);
+}
+
+table tbody tr td:first-child {
+  transition: transform 0.16s ease;
+}
+
+table tbody tr:hover td:first-child {
+  transform: translateX(3px);
+}
+
+/* Crisp hover & click feedback on Record Payment, Undo, and Help */
+main button {
+  transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.1s ease;
+}
+
+main button:hover:not(:disabled) {
+  background-color: rgba(167, 139, 250, 0.16);
+  border-color: #a78bfa;
+}
+
+main button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+/* === Split-Screen Welcome & Login Layout === */
+.split-entry-shell {
+  width: min(1140px, 92vw);
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 1.5rem 0 2.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.25rem;
+}
+
+.split-topbar {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.split-entry-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: 3rem;
+}
+
+.split-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.split-hero-heading h1 {
+  margin: 0;
+  font-size: clamp(2rem, 3.6vw, 2.85rem);
+  line-height: 1.12;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+
+.split-hero-heading h1 span {
+  color: var(--accent);
+}
+
+.split-tagline {
+  margin: 0.45rem 0 0;
+  font-size: 1.12rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.split-feature-list {
+  list-style: none;
+  margin: 0.25rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.split-feature-item {
+  display: flex;
+  align-items: center;
+  gap: 0.95rem;
+  padding: 0.85rem 1.05rem;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--surface) 74%, transparent);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(10px);
+  transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.split-feature-item:hover {
+  transform: translateX(4px);
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+}
+
+.split-feature-icon {
+  flex: 0 0 auto;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  color: var(--accent);
+}
+
+.split-feature-item strong {
+  display: block;
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 0.15rem;
+}
+
+.split-feature-item p {
+  margin: 0;
+  font-size: 0.83rem;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.split-footer-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-top: 0.35rem;
+}
+
+.split-footer-divider::before,
+.split-footer-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+.split-footer-divider span {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.split-auth-column {
+  width: 100%;
+  max-width: 430px;
+  margin: 0 auto;
+}
+
+.split-auth-column .sign-in {
+  padding: 2.1rem 1.9rem;
+  border-radius: 16px;
+}
+
+#sign-in-heading {
+  text-align: center;
+  font-size: 1.65rem;
+  margin: 0 0 0.3rem;
+}
+
+.split-auth-sub {
+  text-align: center;
+  font-size: 0.88rem;
+  color: var(--muted);
+  margin: 0 0 1.45rem;
+}
+
+/* Input prefix icons (User & Lock) */
+.input-with-icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.field-prefix-icon {
+  position: absolute;
+  left: 0.85rem;
+  color: var(--muted);
+  display: inline-flex;
+  pointer-events: none;
+}
+
+.input-with-icon input {
+  width: 100%;
+  padding-left: 2.55rem !important;
+}
+
+.password-input.input-with-icon input {
+  padding-right: 2.75rem !important;
+}
+
+.password-input .password-toggle {
+  position: absolute;
+  right: 0.45rem;
+  top: 50%;
+  transform: translateY(-50%) !important;
+}
+
+@media (max-width: 880px) {
+  .split-entry-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .split-hero {
+    text-align: center;
+    align-items: center;
+  }
+  .split-feature-item {
+    text-align: left;
+    width: 100%;
+  }
+}
