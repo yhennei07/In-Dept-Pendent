@@ -1,4 +1,4 @@
-<!doctype html>
+  <!doctype html>
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
@@ -19,20 +19,27 @@
   <script type="module" src="./app.mjs"></script>
 </head>
 <body>
+
   <main class="entry" id="entry">
     <div class="split-entry-shell">
-      <div class="split-topbar">
-        <button type="button" class="button outline compact theme-toggle" data-theme-toggle>Light mode</button>
+      <div class="split-bg-slideshow" aria-hidden="true">
+        <div class="bg-slide slide-1"></div>
+        <div class="bg-slide slide-2"></div>
+        <div class="bg-slide slide-3"></div>
+        <div class="bg-slide slide-4"></div>
       </div>
+
 
       <div class="split-entry-grid">
         <section class="split-hero" aria-labelledby="welcome-hero-title">
-          <div class="split-brand" data-brand></div>
+          <div class="split-brand-header">
+            <div class="split-brand" data-brand></div>
+          </div>
 
           <div class="split-hero-heading">
             <h1 id="welcome-hero-title">
-              Welcome to<br>
-              <span>IN-DEBT-PENDENT</span>
+              <span class="welcome-prefix">Welcome to</span>
+              <strong>IN-DEBT-PENDENT</strong>
             </h1>
             <p class="split-tagline">Track. Manage. Settle.</p>
           </div>
@@ -40,41 +47,38 @@
           <ul class="split-feature-list">
             <li class="split-feature-item">
               <span class="split-feature-icon" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
               </span>
               <div>
                 <strong>Loan Management Made Easy</strong>
-                <p>Keep track of all loans and payments in one place.</p>
+                <p>Track loans and payment records.</p>
               </div>
             </li>
-
             <li class="split-feature-item">
               <span class="split-feature-icon" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
               </span>
               <div>
                 <strong>Secure &amp; Reliable</strong>
-                <p>Your data is safe with our secure system.</p>
+                <p>Your data is safe with us.</p>
               </div>
             </li>
-
             <li class="split-feature-item">
               <span class="split-feature-icon" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
               </span>
               <div>
-                <strong>Timely Reminders</strong>
-                <p>Get notified about upcoming due dates.</p>
+                <strong>Timely Payment Tracking</strong>
+                <p>Monitor upcoming due dates.</p>
               </div>
             </li>
-
             <li class="split-feature-item">
               <span class="split-feature-icon" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
               </span>
               <div>
-                <strong>Better Financial Responsibility</strong>
-                <p>Encourage timely payments and build trust.</p>
+                <strong>Clear Borrower History</strong>
+                <p>Review loan and payment history.</p>
               </div>
             </li>
           </ul>
@@ -82,10 +86,16 @@
           <div class="split-footer-divider">
             <span>A SMARTER WAY TO MANAGE LOANS</span>
           </div>
+
+          <svg class="split-curve-svg" viewBox="0 0 120 800" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0,0 L42,0 C-15,240 115,520 55,800 L0,800 Z" fill="rgba(167, 139, 250, 0.42)" />
+            <path d="M0,0 L18,0 C-35,240 90,520 28,800 L0,800 Z" fill="#efeaf9" />
+          </svg>
         </section>
 
         <div class="entry-content split-auth-column">
           <div class="sign-in">
+            <div class="card-brand-top" data-brand></div>
             <h2 id="sign-in-heading" tabindex="-1">Welcome Back</h2>
             <p class="split-auth-sub">Sign in to your account to continue</p>
 
@@ -114,7 +124,7 @@
               </div>
 
               <p class="field-error login-error" id="login-error" role="alert"></p>
-              <button class="button primary sign-in-button" type="submit">Log in</button>
+              <button class="button primary sign-in-button" type="submit">Log In</button>
               <p class="auth-switch">Don't have an account? <button class="text-action" type="button" data-auth-mode="sign-up">Sign up</button></p>
             </form>
 
@@ -144,6 +154,7 @@
       </div>
     </div>
   </main>
+
 
   <div class="workspace" id="workspace" hidden>
     <a class="skip-link" href="#workspace-content">Skip to content</a>
