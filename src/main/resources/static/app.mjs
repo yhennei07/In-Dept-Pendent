@@ -276,224 +276,38 @@ function closeTutorialOverlays() {
 }
 
 const tutorialSteps = [
-  {
-    title: "Main Portfolio Dashboard",
-    body: [
-      "<strong>Live totals</strong> — Check money lent, collected, and due right now.",
-      "<strong>Overdue count</strong> — Spot accounts past their final due date."
-    ],
-    hint: "Sidebar → Dashboard",
-    page: "dashboard",
-    modal: "close",
-    target: "nav-dashboard"
-  },
-  {
-    title: "Borrowers Page",
-    body: [
-      "<strong>Find accounts</strong> — Search, sort, or filter by loan status.",
-      "<strong>Open details</strong> — Click a borrower to see its payment schedule."
-    ],
-    hint: "Sidebar → Borrowers",
-    page: "borrowers",
-    modal: "close",
-    target: "nav-borrowers"
-  },
-  {
-    title: "Click Add Borrower",
-    body: [
-      "<strong>Start a loan</strong> — Click + Add Borrower in the top-right corner."
-    ],
-    hint: "Borrowers → + Add Borrower",
-    page: "borrowers",
-    modal: "close",
-    target: "btn-add-borrower"
-  },
-  {
-    title: "Fill Up Borrower Info",
-    body: [
-      "<strong>Borrower info</strong> — Type name, barangay, and contact number.",
-      "<strong>Loan terms</strong> — Set amount, interest, payment count, frequency, and start date.",
-      "<strong>Auto preview</strong> — Check the computed total and due dates below."
-    ],
-    hint: "Add Borrower → Form fields",
-    page: "borrowers",
-    modal: "add-borrower",
-    target: "modal-body"
-  },
-  {
-    title: "Click Save",
-    body: [
-      "<strong>Create record</strong> — Click Save to store the loan and build its schedule."
-    ],
-    hint: "Add Borrower → Save",
-    page: "borrowers",
-    modal: "add-borrower",
-    target: "modal-save"
-  },
-  {
-    title: "Record the Payment",
-    body: [
-      "<strong>Open a borrower</strong> — Click any borrower to see its payment schedule.",
-      "<strong>Log the payment</strong> — Click Record Payment to log the collection."
-    ],
-    hint: "Borrowers → Record Payment",
-    page: "borrowers",
-    modal: "borrower-detail",
-    target: "btn-record-payment"
-  },
-  {
-    title: "Fill Up Payment",
-    body: [
-      "<strong>Payment details</strong> — Enter amount paid, date, and method.",
-      "<strong>Due-date check</strong> — Review the next due date preview below."
-    ],
-    hint: "Record Payment → Form fields",
-    page: "borrowers",
-    modal: "record-payment",
-    target: "modal-body"
-  },
-  {
-    title: "Click Save",
-    body: [
-      "<strong>Post payment</strong> — Click Save Payment to update the balance."
-    ],
-    hint: "Record Payment → Save Payment",
-    page: "borrowers",
-    modal: "record-payment",
-    target: "modal-save-payment"
-  },
-  {
-    title: "FIFO Allocation",
-    body: [
-      "<strong>Oldest dues first</strong> — Payments clear the earliest unpaid installments automatically.",
-      "<strong>Updated balance</strong> — Any extra amount rolls into the next due date."
-    ],
-    hint: "Sidebar → Payments",
-    page: "payments",
-    modal: "close",
-    target: "nav-payments"
-  },
-  {
-    title: "Monthly Due-Date Calendar",
-    body: [
-      "<strong>See all dues</strong> — Check the monthly grid for scheduled payments.",
-    ],
-    hint: "Sidebar → Calendar",
-    page: "calendar",
-    modal: "close",
-    target: "nav-calendar"
-  },
-  {
-    title: "Where the Calendar Is",
-    body: [
-      "<strong>Pick a date</strong> — Click any day box to inspect its scheduled dues.",
-      "<strong>Switch months</strong> — Use Previous, Today, or Next above the grid."
-    ],
-    hint: "Calendar → Monthly grid",
-    page: "calendar",
-    modal: "close",
-    target: "calendar-grid"
-  },
-  {
-    title: "Due Today & Quick Payment",
-    body: [
-      "<strong>See today's dues</strong> — Click a day box to see its scheduled payments.",
-      "<strong>Record payment</strong> — Click Record Payment to log a collection for that day."
-    ],
-    hint: "Calendar → Day panel → Record Payment",
-    page: "calendar",
-    modal: "calendar-day",
-    target: "calendar-day"
-  },
-  {
-    title: "Collection Analytics",
-    body: [
-      "<strong>Portfolio overview</strong> — See total lent, collected, and due over time.",
-      "<strong>Filter by range</strong> — Pick a date range to analyze specific periods."
-    ],
-    hint: "Sidebar → Analytics",
-    page: "analytics",
-    modal: "close",
-    target: "nav-analytics"
-  },
-  {
-    title: "Archive Folder",
-    body: [
-      "<strong>Archived borrowers</strong> — Review closed accounts and their payment history."
-    ],
-    hint: "Sidebar → Archive",
-    page: "archive",
-    modal: "close",
-    target: "nav-archive"
-  },
-  {
-    title: "Click View History",
-    body: [
-      "<strong>View past records</strong> — Click View History on an archived row."
-    ],
-    hint: "Archive → View History",
-    page: "archive",
-    modal: "archive-row",
-    target: "btn-view-history"
-  },
-  {
-    title: "Review History Panel",
-    body: [
-      "<strong>Final balance</strong> — Review the updated loan balance.",
-      "<strong>Status badges</strong> — Check the current loan status.",
-      "<strong>Payment log</strong> — See all recorded payments and their details."
-    ],
-    hint: "Borrower History → Payment table",
-    page: "archive",
-    modal: "borrower-history",
-    target: "modal-body"
-  },
-  {
-    title: "Click Restore",
-    body: [
-      "<strong>Restore borrower</strong> — Move an archived borrower back to the active list anytime."
-    ],
-    hint: "Archive → Restore",
-    page: "archive",
-    modal: "archive-row",
-    target: "btn-restore"
-  },
-  {
-    title: "Settings",
-    body: [
-      "<strong>Change theme</strong> — Adjust the application's visual appearance.",
-      "<strong>Default borrower sort order</strong> — Set how borrowers are sorted by default.",
-      "<strong>Log out</strong> — End your session and return to the login screen."
-    ],
-    hint: "Sidebar → Settings",
-    page: "settings",
-    modal: "close",
-    target: "nav-settings"
-  }
+  { title: "Main Portfolio Dashboard", body: ["<strong>Live totals</strong> — Check money lent, collected, and due right now.", "<strong>Overdue count</strong> — Spot accounts past their final due date."], hint: "Sidebar → Dashboard", page: "dashboard", modal: "close", target: "nav-dashboard" },
+  { title: "Borrowers Page", body: ["<strong>Find accounts</strong> — Search, sort, or filter by loan status.", "<strong>Open details</strong> — Click a borrower to see its payment schedule."], hint: "Sidebar → Borrowers", page: "borrowers", modal: "close", target: "nav-borrowers" },
+  { title: "Click Add Borrower", body: ["<strong>Start a loan</strong> — Click + Add Borrower in the top-right corner."], hint: "Borrowers → + Add Borrower", page: "borrowers", modal: "close", target: "btn-add-borrower" },
+  { title: "Fill Up Borrower Info", body: ["<strong>Borrower info</strong> — Type name, barangay, and contact number.", "<strong>Loan terms</strong> — Set amount, interest, payment count, frequency, and start date.", "<strong>Auto preview</strong> — Check the computed total and due dates below."], hint: "Add Borrower → Form fields", page: "borrowers", modal: "add-borrower", target: "modal-body" },
+  { title: "Click Save", body: ["<strong>Create record</strong> — Click Save to store the loan and build its schedule."], hint: "Add Borrower → Save", page: "borrowers", modal: "add-borrower", target: "modal-save" },
+  { title: "Record the Payment", body: ["<strong>Open a borrower</strong> — Click any borrower to see its payment schedule.", "<strong>Log the payment</strong> — Click Record Payment to log the collection."], hint: "Borrowers → Record Payment", page: "borrowers", modal: "borrower-detail", target: "btn-record-payment" },
+  { title: "Fill Up Payment", body: ["<strong>Payment details</strong> — Enter amount paid, date, and method.", "<strong>Due-date check</strong> — Review the next due date preview below."], hint: "Record Payment → Form fields", page: "borrowers", modal: "record-payment", target: "modal-body" },
+  { title: "Click Save", body: ["<strong>Post payment</strong> — Click Save Payment to update the balance."], hint: "Record Payment → Save Payment", page: "borrowers", modal: "record-payment", target: "modal-save-payment" },
+  { title: "FIFO Allocation", body: ["<strong>Oldest dues first</strong> — Payments clear the earliest unpaid installments automatically.", "<strong>Updated balance</strong> — Any extra amount rolls into the next due date."], hint: "Sidebar → Payments", page: "payments", modal: "close", target: "nav-payments" },
+  { title: "Monthly Due-Date Calendar", body: ["<strong>See all dues</strong> — Check the monthly grid for scheduled payments.",], hint: "Sidebar → Calendar", page: "calendar", modal: "close", target: "nav-calendar" },
+  { title: "Where the Calendar Is", body: ["<strong>Pick a date</strong> — Click any day box to inspect its scheduled dues.", "<strong>Switch months</strong> — Use Previous, Today, or Next above the grid."], hint: "Calendar → Monthly grid", page: "calendar", modal: "close", target: "calendar-grid" },
+  { title: "Due Today & Quick Payment", body: ["<strong>See today's dues</strong> — Click a day box to see its scheduled payments.", "<strong>Record payment</strong> — Click Record Payment to log a collection for that day."], hint: "Calendar → Day panel → Record Payment", page: "calendar", modal: "calendar-day", target: "calendar-day" },
+  { title: "Collection Analytics", body: ["<strong>Portfolio overview</strong> — See total lent, collected, and due over time.", "<strong>Filter by range</strong> — Pick a date range to analyze specific periods."], hint: "Sidebar → Analytics", page: "analytics", modal: "close", target: "nav-analytics" },
+  { title: "Archive Folder", body: ["<strong>Archived borrowers</strong> — Review closed accounts and their payment history."], hint: "Sidebar → Archive", page: "archive", modal: "close", target: "nav-archive" },
+  { title: "Click View History", body: ["<strong>View past records</strong> — Click View History on an archived row."], hint: "Archive → View History", page: "archive", modal: "archive-row", target: "btn-view-history" },
+  { title: "Review History Panel", body: ["<strong>Final balance</strong> — Review the updated loan balance.", "<strong>Status badges</strong> — Check the current loan status.", "<strong>Payment log</strong> — See all recorded payments and their details."], hint: "Borrower History → Payment table", page: "archive", modal: "borrower-history", target: "modal-body" },
+  { title: "Click Restore", body: ["<strong>Restore borrower</strong> — Move an archived borrower back to the active list anytime."], hint: "Archive → Restore", page: "archive", modal: "archive-row", target: "btn-restore" },
+  { title: "Settings", body: ["<strong>Change theme</strong> — Adjust the application's visual appearance.", "<strong>Default borrower sort order</strong> — Set how borrowers are sorted by default.", "<strong>Log out</strong> — End your session and return to the login screen."], hint: "Sidebar → Settings", page: "settings", modal: "close", target: "nav-settings" }
 ];
-
 
 function findButtonByText(text, root = document) {
   const needle = text.toLowerCase();
-  return Array.from(root.querySelectorAll("button")).find(btn => {
-    const label = btn.textContent.replace(/\s+/g, " ").trim().toLowerCase();
-    return label === needle || label.includes(needle);
-  }) || null;
+  return Array.from(root.querySelectorAll("button")).find(btn => { const label = btn.textContent.replace(/\s+/g, " ").trim().toLowerCase(); return label === needle || label.includes(needle); }) || null;
 }
 
 function findLiveCalendarPayBtn() {
-  return Array.from(document.querySelectorAll("button")).find(btn =>
-    !btn.closest(".tour-preview-dialog, .tour-card")
-    && btn.textContent.replace(/\s+/g, " ").trim().toLowerCase() === "record payment"
-  ) || null;
+  return Array.from(document.querySelectorAll("button")).find(btn => !btn.closest(".tour-preview-dialog, .tour-card") && btn.textContent.replace(/\s+/g, " ").trim().toLowerCase() === "record payment") || null;
 }
 
 function findLiveArchiveBtn(label) {
   const needle = label.toLowerCase();
-  return Array.from(document.querySelectorAll("button")).find(btn =>
-    !btn.closest(".tour-preview-dialog, .tour-card")
-    && btn.textContent.replace(/\s+/g, " ").trim().toLowerCase() === needle
-  ) || null;
+  return Array.from(document.querySelectorAll("button")).find(btn => !btn.closest(".tour-preview-dialog, .tour-card") && btn.textContent.replace(/\s+/g, " ").trim().toLowerCase() === needle) || null;
 }
 
 function mountPreviewModal(kind) {
@@ -505,37 +319,15 @@ function mountPreviewModal(kind) {
   if (kind === "borrower-detail") {
     box.className = "tour-preview-dialog is-borrower-file";
     const sampleRecord = {
-      id: "TL-1001",
-      name: "Marianne Pretty",
-      barangay: "San Isidro",
-      contact: "09XX XXX XXXX",
-      status: "active",
-      overdue: 0,
-      principal: 2000000,
-      effectiveTotal: 2100000,
-      paid: 0,
-      balance: 2100000,
-      amountDue: 420000,
-      nextDue: TODAY,
-      frequency: "monthly",
-      overdueInterest: 0,
-      postMaturityDays: 0,
-      terms: {
-        start: TODAY,
-        frequency: "monthly",
-        count: 5,
-        regular: 420000,
-        final: 420000,
-        total: 2100000
-      },
+      id: "TL-1001", name: "Marianne Pretty", barangay: "San Isidro", contact: "09XX XXX XXXX", status: "active", overdue: 0,
+      principal: 2000000, effectiveTotal: 2100000, paid: 0, balance: 2100000, amountDue: 420000, nextDue: TODAY,
+      frequency: "monthly", overdueInterest: 0, postMaturityDays: 0,
+      terms: { start: TODAY, frequency: "monthly", count: 5, regular: 420000, final: 420000, total: 2100000 },
       history: []
     };
     box.innerHTML = borrowerFile(sampleRecord);
     const payBtn = findButtonByText("Record Payment", box);
-    if (payBtn) {
-      payBtn.setAttribute("data-preview-action", "record-payment");
-      payBtn.setAttribute("tabindex", "-1");
-    }
+    if (payBtn) { payBtn.setAttribute("data-preview-action", "record-payment"); payBtn.setAttribute("tabindex", "-1"); }
     document.body.append(box);
     return box;
   }
