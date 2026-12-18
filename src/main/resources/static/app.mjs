@@ -171,7 +171,7 @@ updates?.addEventListener("message", event => {
 
 for (const brand of document.querySelectorAll("[data-brand]")) {
   brand.innerHTML = '<div class="brand"><span class="brand-mark">' + icon("book") +
-    '</span><div><div class="brand-name">IN-DEPT-PENDENT</div><div class="brand-detail">Loan ledger</div></div></div>';
+    '</span><div><div class="brand-name">IN-DEBT-PENDENT</div><div class="brand-detail">Loan ledger</div></div></div>';
 }
 for (const item of document.querySelectorAll("[data-page]")) {
   item.insertAdjacentHTML("afterbegin", icon(item.dataset.page));
@@ -687,7 +687,7 @@ function openTutorialPrompt(accountKey) {
   card.setAttribute("aria-modal", "true");
   card.innerHTML = `
     <div class="tour-header">
-      <strong>WELCOME TO<br>IN-DEPT-PENDENT</strong>
+      <strong>WELCOME TO<br>IN-DEBT-PENDENT</strong>
     </div>
     <div class="tour-body">
       <h3>Would you like a guided tutorial?</h3>
@@ -923,7 +923,7 @@ login.addEventListener("submit", async event => {
       password.focus();
     }
   } catch {
-    $("#login-error").textContent = "Couldn’t open the In-Dept-Pendent. Check that the server is running, then try again.";
+    $("#login-error").textContent = "Couldn’t open the In-Debt-Pendent. Check that the server is running, then try again.";
   } finally {
     setAuthBusy(login, false, "Sign in");
   }
